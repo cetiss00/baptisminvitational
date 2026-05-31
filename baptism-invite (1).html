@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baptism Invitation — A Divine Celebration</title>
+<meta name="description" content="Join us to celebrate the holy Baptism of our precious blessing">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --gold-dark: #9B7B45;
+    --cream: #FDF8F0;
+    --cream-dark: #F5EDD8;
+    --sky: #A8C8E8;
+    --sky-dark: #6BA3C8;
+    --sky-light: #D6EAF8;
+    --white: #FFFFFF;
+    --text-dark: #2C1810;
+    --text-mid: #5C4033;
+    --text-light: #8B6B55;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== LOADER ===== */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--cream);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hide { opacity: 0; visibility: hidden; }
+
+  .loader-cross {
+    width: 60px; height: 60px;
+    position: relative;
+    animation: loaderPulse 1.5s ease-in-out infinite;
+  }
+  .loader-cross::before, .loader-cross::after {
+    content: ''; position: absolute;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 4px;
+  }
+  .loader-cross::before { width: 12px; height: 60px; left: 50%; transform: translateX(-50%); }
+  .loader-cross::after { width: 40px; height: 12px; top: 30%; left: 50%; transform: translateX(-50%); }
+  
+  .loader-ring {
+    width: 90px; height: 90px;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold-light);
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+    position: absolute;
+  }
+  .loader-text {
+    margin-top: 80px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    animation: loaderPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes loaderPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(253,248,240,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    padding: 0.8rem 2rem;
+    box-shadow: 0 4px 30px rgba(201,169,110,0.08);
+  }
+  .nav-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-mid);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+  .nav-toggle span {
+    display: block; width: 24px; height: 1.5px;
+    background: var(--gold); margin: 5px 0;
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    height: 100vh; min-height: 700px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(168,200,232,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(201,169,110,0.15) 0%, transparent 50%),
+                linear-gradient(160deg, #F0F8FF 0%, var(--cream) 40%, #FFF9F0 100%);
+  }
+
+  .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleFloat linear infinite;
+  }
+
+  @keyframes particleFloat {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+  }
+
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.6;
+    filter: blur(8px);
+    animation: cloudDrift linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: ''; position: absolute;
+    background: white; border-radius: 50%;
+  }
+  .cloud::before { width: 50%; height: 150%; top: -40%; left: 20%; }
+  .cloud::after { width: 35%; height: 130%; top: -30%; right: 15%; }
+
+  @keyframes cloudDrift {
+    0% { transform: translateX(-200px); }
+    100% { transform: translateX(calc(100vw + 400px)); }
+  }
+
+  .light-rays {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .ray {
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(255,240,180,0.3), transparent);
+    transform-origin: top center;
+    animation: rayShimmer 4s ease-in-out infinite;
+  }
+  @keyframes rayShimmer { 0%,100%{opacity:0.2} 50%{opacity:0.8} }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+    animation: heroReveal 1.5s ease forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+  }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-pre {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .hero-invite-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin: 1rem 0;
+    letter-spacing: 0.05em;
+    text-shadow: none;
+    position: relative;
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    margin: 1.5rem auto;
+    max-width: 300px;
+  }
+  .hero-divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .hero-divider-cross {
+    width: 20px; height: 20px;
+    position: relative;
+    animation: crossGlow 2s ease-in-out infinite;
+  }
+  .hero-divider-cross::before, .hero-divider-cross::after {
+    content: ''; position: absolute;
+    background: var(--gold); border-radius: 2px;
+  }
+  .hero-divider-cross::before { width: 3px; height: 20px; left: 50%; transform: translateX(-50%); }
+  .hero-divider-cross::after { width: 14px; height: 3px; top: 30%; left: 50%; transform: translateX(-50%); }
+  @keyframes crossGlow { 0%,100%{filter:drop-shadow(0 0 3px var(--gold))} 50%{filter:drop-shadow(0 0 10px var(--gold-light))} }
+
+  .hero-event-label {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+    letter-spacing: 0.4em;
+    color: var(--sky-dark);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-photo-frame {
+    width: clamp(140px, 20vw, 200px);
+    height: clamp(140px, 20vw, 200px);
+    margin: 1.5rem auto;
+    position: relative;
+  }
+  .hero-photo-frame::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    animation: frameSpin 20s linear infinite;
+  }
+  .hero-photo-frame::after {
+    content: '';
+    position: absolute; inset: -15px;
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 50%;
+    animation: frameSpin 30s linear infinite reverse;
+  }
+  @keyframes frameSpin { to { transform: rotate(360deg); } }
+
+  .hero-photo {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 0 40px rgba(201,169,110,0.3);
+  }
+
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky-light), var(--cream));
+    border: 4px solid white;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(201,169,110,0.3);
+    flex-direction: column; gap: 0.5rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-dark);
+    border: 1px solid var(--gold);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { color: white; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  /* ===== SECTIONS GENERAL ===== */
+  section { overflow: hidden; }
+
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+  }
+
+  /* Scroll Animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-60px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(60px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-zoom { opacity: 0; transform: scale(0.85); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+  .reveal-zoom.visible { opacity: 1; transform: scale(1); }
+
+  /* Stagger delays */
+  .delay-1 { transition-delay: 0.1s !important; }
+  .delay-2 { transition-delay: 0.2s !important; }
+  .delay-3 { transition-delay: 0.3s !important; }
+  .delay-4 { transition-delay: 0.4s !important; }
+  .delay-5 { transition-delay: 0.5s !important; }
+  .delay-6 { transition-delay: 0.6s !important; }
+
+  /* ===== GLASS CARD ===== */
+  .glass-card {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(201,169,110,0.1), 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(201,169,110,0.2), 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  /* ===== GOLD DIVIDER ===== */
+  .gold-divider {
+    display: flex; align-items: center; gap: 1rem; margin: 2rem 0;
+  }
+  .gold-divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold-light), transparent); }
+  .gold-divider-ornament { color: var(--gold); font-size: 1rem; }
+
+  /* ===== STORY TIMELINE ===== */
+  .timeline-line {
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold-light), var(--gold), var(--gold-light), transparent);
+    transform: translateX(-50%);
+  }
+  @media (max-width: 768px) {
+    .timeline-line { left: 30px; }
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown-digit {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    min-width: 3ch;
+    text-align: center;
+    display: block;
+  }
+  .countdown-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-grid {
+    columns: 3 200px;
+    column-gap: 12px;
+  }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .gallery-item img, .gallery-item .gallery-placeholder {
+    width: 100%; display: block;
+    transition: transform 0.5s ease;
+  }
+  .gallery-placeholder {
+    background: linear-gradient(135deg, var(--sky-light), var(--cream-dark), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-dark);
+    font-size: 2rem;
+  }
+  .gallery-item:hover img, .gallery-item:hover .gallery-placeholder {
+    transform: scale(1.06);
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(44,24,16,0.5), transparent);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 1rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  /* ===== LIGHTBOX ===== */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.92);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+  }
+  #lightbox.active { opacity: 1; visibility: visible; }
+  #lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 0 60px rgba(201,169,110,0.3); }
+  #lightbox-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    color: white; font-size: 2rem; cursor: pointer;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transition: all 0.3s;
+  }
+  #lightbox-close:hover { background: rgba(201,169,110,0.3); }
+
+  /* ===== RSVP ===== */
+  .form-group { margin-bottom: 1.5rem; }
+  .form-label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 0.5rem;
+  }
+  .form-input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,169,110,0.1);
+  }
+  textarea.form-input { min-height: 100px; resize: vertical; }
+
+  /* ===== MUSIC PLAYER ===== */
+  #music-btn {
+    position: fixed; bottom: 2rem; right: 1.5rem; z-index: 200;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(201,169,110,0.5);
+    transition: all 0.3s;
+    color: white; font-size: 1.1rem;
+  }
+  #music-btn:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(201,169,110,0.7); }
+  #music-btn.playing { animation: musicPulse 1.5s ease-in-out infinite; }
+  @keyframes musicPulse { 0%,100%{box-shadow:0 4px 20px rgba(201,169,110,0.5)} 50%{box-shadow:0 4px 40px rgba(201,169,110,0.9),0 0 60px rgba(201,169,110,0.3)} }
+
+  /* ===== ADMIN PANEL ===== */
+  #admin-toggle {
+    position: fixed; bottom: 2rem; left: 1.5rem; z-index: 200;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2C1810, #5C4033);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(44,24,16,0.3);
+    transition: all 0.3s;
+    color: var(--gold); font-size: 1rem;
+  }
+  #admin-toggle:hover { transform: scale(1.1); }
+
+  #admin-panel {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+  }
+  #admin-panel.open { opacity: 1; visibility: visible; }
+
+  .admin-modal {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%; max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid rgba(201,169,110,0.3);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  }
+
+  .admin-tab-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    color: var(--text-light);
+  }
+  .admin-tab-btn.active {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: white;
+    border-color: transparent;
+  }
+
+  .admin-field label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.4rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .admin-field input, .admin-field textarea, .admin-field select {
+    width: 100%; padding: 0.6rem 0.8rem;
+    border: 1px solid #E5E7EB; border-radius: 8px;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    outline: none; transition: border-color 0.3s;
+  }
+  .admin-field input:focus, .admin-field textarea:focus { border-color: var(--gold); }
+  .admin-field textarea { min-height: 80px; resize: vertical; }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -10px;
+    animation: confettiFall linear forwards;
+    pointer-events: none; z-index: 9998;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
+
+  /* ===== DOVE ===== */
+  .dove {
+    position: absolute;
+    pointer-events: none;
+    animation: doveFloat linear infinite;
+    opacity: 0.5;
+  }
+  @keyframes doveFloat {
+    0% { transform: translate(0, 0) scaleX(1); }
+    25% { transform: translate(30vw, -5vh) scaleX(1); }
+    50% { transform: translate(60vw, 5vh) scaleX(-1); }
+    75% { transform: translate(30vw, -3vh) scaleX(-1); }
+    100% { transform: translate(0, 0) scaleX(1); }
+  }
+
+  /* ===== BIBLE VERSE ===== */
+  .verse-section {
+    position: relative;
+    background: linear-gradient(160deg, #1a2a3a 0%, #0d1b2a 50%, #0a1520 100%);
+    color: white; overflow: hidden;
+  }
+  .verse-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.2) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 100%, rgba(168,200,232,0.1) 0%, transparent 50%);
+  }
+
+  /* ===== SPARKLES ===== */
+  .sparkle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkleAnim ease-in-out infinite;
+  }
+  @keyframes sparkleAnim {
+    0%,100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== FLOATING ANGELS ===== */
+  .angel-wing {
+    position: absolute;
+    pointer-events: none;
+    animation: wingFloat ease-in-out infinite;
+  }
+  @keyframes wingFloat {
+    0%,100% { transform: translateY(0) rotate(-5deg); opacity: 0.15; }
+    50% { transform: translateY(-20px) rotate(5deg); opacity: 0.3; }
+  }
+
+  /* ===== MAP SECTION ===== */
+  .map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(201,169,110,0.15);
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+  .map-container iframe { display: block; }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ===== THEME TOGGLE ===== */
+  body.dark-mode {
+    --cream: #0f0e0b;
+    --cream-dark: #1a1710;
+    --text-dark: #F5EDD8;
+    --text-mid: #D4B896;
+    --text-light: #A89070;
+    --sky-light: #1a2a3a;
+  }
+  body.dark-mode .glass-card {
+    background: rgba(30,25,15,0.6);
+    border-color: rgba(201,169,110,0.3);
+  }
+  body.dark-mode .form-input {
+    background: rgba(30,25,15,0.8);
+    color: var(--text-dark);
+  }
+  body.dark-mode .admin-modal { background: #1a1710; }
+  body.dark-mode .admin-field input,
+  body.dark-mode .admin-field textarea {
+    background: #0f0e0b; color: white; border-color: #333;
+  }
+
+  /* ===== RSVP GUESTS LIST ===== */
+  .rsvp-entry {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn { from { opacity:0; transform: translateX(-20px); } to { opacity:1; transform: translateX(0); } }
+
+  /* ===== GIFT SECTION ===== */
+  .qr-placeholder {
+    width: 160px; height: 160px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+    background: linear-gradient(135deg, white, var(--cream-dark));
+    position: relative; overflow: hidden;
+  }
+
+  /* ===== VIDEO CARDS ===== */
+  .video-card {
+    position: relative; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, var(--sky-light), var(--cream));
+    aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+  }
+  .video-card:hover { transform: scale(1.03); }
+  .video-play-btn {
+    width: 64px; height: 64px;
+    background: rgba(201,169,110,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.5rem;
+    transition: all 0.3s;
+    padding-left: 5px;
+  }
+  .video-card:hover .video-play-btn {
+    background: var(--gold);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(201,169,110,0.6);
+  }
+
+  /* ===== PARENTS SECTION ===== */
+  .parent-card {
+    position: relative; text-align: center;
+  }
+  .parent-photo {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 8px 30px rgba(201,169,110,0.25);
+    margin: 0 auto 1.5rem;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .parent-photo-placeholder {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky-light), var(--cream-dark));
+    border: 3px solid white;
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(201,169,110,0.25);
+    transition: transform 0.4s ease;
+  }
+  .parent-card:hover .parent-photo,
+  .parent-card:hover .parent-photo-placeholder {
+    transform: scale(1.05);
+  }
+
+  /* Theme toggle */
+  #theme-toggle {
+    position: fixed; top: 1rem; right: 1rem; z-index: 200;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(201,169,110,0.3);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all 0.3s;
+    margin-top: 0.2rem;
+  }
+  #theme-toggle:hover { background: rgba(201,169,110,0.2); }
+
+  /* ===== EVENT DETAILS ===== */
+  .event-icon-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(201,169,110,0.15), rgba(201,169,110,0.05));
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .gallery-grid { columns: 2 150px; }
+    .timeline-item { flex-direction: column !important; }
+    .timeline-item .timeline-content { width: 100% !important; margin-left: 60px !important; }
+  }
+
+  /* Page background pattern */
+  .bg-pattern {
+    background-image: 
+      radial-gradient(circle, rgba(201,169,110,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Glow effect */
+  .glow {
+    box-shadow: 0 0 30px rgba(201,169,110,0.2), 0 0 60px rgba(201,169,110,0.1);
+  }
+
+  /* Progress bar */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; z-index: 9000;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-light));
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  .notification {
+    position: fixed; bottom: 6rem; right: 1.5rem; z-index: 400;
+    background: var(--text-dark); color: white;
+    padding: 0.75rem 1.25rem; border-radius: 8px;
+    font-family: 'Montserrat', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    transform: translateX(200%); transition: transform 0.4s;
+    border-left: 3px solid var(--gold);
+    max-width: 220px;
+  }
+  .notification.show { transform: translateX(0); }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div style="position:relative;display:flex;align-items:center;justify-content:center;width:90px;height:90px;">
+    <div class="loader-ring"></div>
+    <div class="loader-cross"></div>
+  </div>
+  <p class="loader-text">A DIVINE CELEBRATION AWAITS</p>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">✦ BLESSED ✦</a>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#countdown">Countdown</a></li>
+    <li><a href="#rsvp">RSVP</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Theme Toggle -->
+<button id="theme-toggle" title="Toggle theme">🌙</button>
+
+<!-- Music Button -->
+<button id="music-btn" title="Toggle music">♪</button>
+
+<!-- Admin Toggle -->
+<button id="admin-toggle" title="Admin Panel">⚙</button>
+
+<!-- Notification -->
+<div class="notification" id="notification"></div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <div id="lightbox-close">✕</div>
+  <img id="lightbox-img" src="" alt="Gallery Photo">
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  
+  <!-- Light Rays -->
+  <div class="light-rays" id="lightRays"></div>
+  
+  <!-- Clouds -->
+  <div id="clouds"></div>
+  
+  <!-- Particles -->
+  <div class="hero-particles" id="particles"></div>
+
+  <!-- Angel Wings (Decorative SVG) -->
+  <svg class="angel-wing" style="width:200px;top:10%;left:5%;animation-duration:6s;" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 60 C60 20 10 30 20 70 C30 90 70 80 100 60Z" fill="rgba(201,169,110,0.15)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+    <path d="M100 60 C80 30 40 15 30 50 C20 70 60 80 100 60Z" fill="rgba(201,169,110,0.1)" stroke="rgba(201,169,110,0.2)" stroke-width="0.5"/>
+  </svg>
+  <svg class="angel-wing" style="width:200px;top:10%;right:5%;animation-duration:7s;animation-delay:1s;transform:scaleX(-1)" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 60 C60 20 10 30 20 70 C30 90 70 80 100 60Z" fill="rgba(201,169,110,0.15)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+    <path d="M100 60 C80 30 40 15 30 50 C20 70 60 80 100 60Z" fill="rgba(201,169,110,0.1)" stroke="rgba(201,169,110,0.2)" stroke-width="0.5"/>
+  </svg>
+
+  <!-- Doves -->
+  <svg class="dove" style="width:40px;top:25%;left:10%;animation-duration:18s;" viewBox="0 0 80 50" fill="none">
+    <path d="M40 25 C20 10 5 20 10 30 C15 35 30 30 40 25Z M40 25 C55 15 60 5 55 15 C52 22 45 25 40 25Z M40 25 L35 35 L45 35 Z" fill="rgba(201,169,110,0.6)"/>
+  </svg>
+  <svg class="dove" style="width:30px;top:60%;right:15%;animation-duration:22s;animation-delay:5s;" viewBox="0 0 80 50" fill="none">
+    <path d="M40 25 C20 10 5 20 10 30 C15 35 30 30 40 25Z M40 25 C55 15 60 5 55 15 C52 22 45 25 40 25Z M40 25 L35 35 L45 35 Z" fill="rgba(168,200,232,0.6)"/>
+  </svg>
+
+  <!-- Sparkles -->
+  <div id="sparkles"></div>
+
+  <div class="hero-content">
+    <span class="hero-pre">A Heavenly Celebration</span>
+
+    <!-- Baby Photo Frame -->
+    <div class="hero-photo-frame">
+      <div class="hero-photo-placeholder" id="heroBabyPhotoWrapper">
+        <svg width="60" height="70" viewBox="0 0 60 70" fill="none">
+          <circle cx="30" cy="18" r="14" fill="rgba(201,169,110,0.4)" stroke="rgba(201,169,110,0.6)" stroke-width="1"/>
+          <path d="M5 65 C5 45 55 45 55 65" fill="rgba(201,169,110,0.3)" stroke="rgba(201,169,110,0.5)" stroke-width="1"/>
+          <text x="30" y="22" text-anchor="middle" font-size="14" fill="rgba(201,169,110,0.8)">👶</text>
+        </svg>
+        <p style="font-size:0.6rem;color:var(--gold-dark);letter-spacing:0.1em;font-family:'Montserrat',sans-serif;">BABY PHOTO</p>
+      </div>
+    </div>
+
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-cross"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+
+    <p class="hero-invite-text">
+      Together with our family,<br>we joyfully invite you to celebrate<br>the Holy Baptism of
+    </p>
+
+    <h1 class="hero-name" id="heroName">Sofia Isabella</h1>
+
+    <p class="hero-event-label" id="heroEventLabel">Sunday, July 13, 2025 · Saint Michael's Parish</p>
+
+    <div style="margin-top:2.5rem;">
+      <a href="#details" class="btn-primary"><span>View Invitation</span></a>
+    </div>
+  </div>
+
+  <!-- Bottom gradient -->
+  <div style="position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,var(--cream),transparent);"></div>
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounceDown 2s ease-in-out infinite;">
+    <svg width="20" height="30" viewBox="0 0 20 30" fill="none">
+      <rect x="6" y="2" width="8" height="16" rx="4" stroke="var(--gold)" stroke-width="1.5"/>
+      <circle cx="10" cy="8" r="2" fill="var(--gold)" style="animation:scrollIndicator 2s ease-in-out infinite"/>
+      <path d="M5 24 L10 29 L15 24" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+<style>
+  @keyframes bounceDown { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+  @keyframes scrollIndicator { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+</style>
+
+<!-- ==================== BABY STORY SECTION ==================== -->
+<section id="story" style="padding:7rem 2rem;background:var(--cream);position:relative;" class="bg-pattern">
+  <div style="max-width:1000px;margin:0 auto;">
+    <div class="text-center reveal" style="margin-bottom:5rem;">
+      <span class="section-label">The Beginning</span>
+      <h2 class="section-title">Our Little Blessing's Story</h2>
+      <p class="section-subtitle">A journey of love, joy, and divine grace</p>
+      <div class="gold-divider" style="max-width:200px;margin:1.5rem auto 0;">
+        <div class="gold-divider-line"></div>
+        <span class="gold-divider-ornament">✦</span>
+        <div class="gold-divider-line"></div>
+      </div>
+    </div>
+
+    <div style="position:relative;">
+      <div class="timeline-line"></div>
+
+      <!-- Timeline Item 1 -->
+      <div class="timeline-item reveal" style="display:flex;align-items:center;gap:2rem;margin-bottom:4rem;position:relative;">
+        <div style="flex:1;text-align:right;padding-right:3rem;" class="hidden-mobile">
+          <div class="glass-card" style="padding:1.5rem;display:inline-block;text-align:left;min-width:220px;">
+            <span class="section-label" style="font-size:0.55rem;">Birth Date</span>
+            <p style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--gold);" id="timelineBirthDate">January 15, 2025</p>
+            <p style="font-size:0.9rem;color:var(--text-light);font-style:italic;margin-top:0.3rem;" id="timelineBirthNote">A morning full of grace</p>
+          </div>
+        </div>
+        <div style="position:relative;z-index:2;flex-shrink:0;">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--cream),0 0 0 7px var(--gold-light);font-size:1.3rem;">
+            🌟
+          </div>
+        </div>
+        <div style="flex:1;padding-left:1rem;">
+          <div class="glass-card visible-mobile" style="padding:1.5rem;display:none;">
+            <span class="section-label" style="font-size:0.55rem;">Birth Date</span>
+            <p style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--gold);" id="timelineBirthDateM">January 15, 2025</p>
+          </div>
+          <div class="glass-card hidden-on-desktop" style="display:none;padding:1.5rem;margin-bottom:1rem;">
+            <span class="section-label" style="font-size:0.55rem;">Birth Date</span>
+            <p style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--gold);">January 15, 2025</p>
+          </div>
+          <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--text-dark);margin-bottom:0.5rem;">A Blessed Arrival</h3>
+          <p style="color:var(--text-light);font-size:1rem;line-height:1.7;">She came into the world, small and perfect, filling every room with a light that could only be described as heaven-sent.</p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 2 -->
+      <div class="timeline-item reveal delay-2" style="display:flex;align-items:center;gap:2rem;margin-bottom:4rem;position:relative;flex-direction:row-reverse;">
+        <div style="flex:1;text-align:left;padding-left:3rem;" class="hidden-mobile">
+          <div class="glass-card" style="padding:1.5rem;display:inline-block;min-width:220px;">
+            <span class="section-label" style="font-size:0.55rem;">Birth Weight & Length</span>
+            <p style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);" id="timelineWeight">3.4 kg · 52 cm</p>
+            <p style="font-size:0.9rem;color:var(--text-light);font-style:italic;margin-top:0.3rem;">Perfectly made</p>
+          </div>
+        </div>
+        <div style="position:relative;z-index:2;flex-shrink:0;">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--sky-dark));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--cream),0 0 0 7px var(--sky-light);font-size:1.3rem;">
+            ✨
+          </div>
+        </div>
+        <div style="flex:1;padding-right:1rem;text-align:right;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--text-dark);margin-bottom:0.5rem;">First Breath, First Smile</h3>
+          <p style="color:var(--text-light);font-size:1rem;line-height:1.7;">Her first cry was our greatest music. Her first smile — a gift from God, wrapped in the most precious soul.</p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 3 -->
+      <div class="timeline-item reveal delay-3" style="display:flex;align-items:center;gap:2rem;margin-bottom:4rem;position:relative;">
+        <div style="flex:1;text-align:right;padding-right:3rem;" class="hidden-mobile">
+          <div class="glass-card" style="padding:1.5rem;display:inline-block;text-align:left;min-width:220px;">
+            <span class="section-label" style="font-size:0.55rem;">Milestones</span>
+            <p style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);" id="timelineMilestone">First smile at 6 weeks</p>
+            <p style="font-size:0.9rem;color:var(--text-light);font-style:italic;">Pure joy</p>
+          </div>
+        </div>
+        <div style="position:relative;z-index:2;flex-shrink:0;">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#E8D5A3,var(--gold));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--cream),0 0 0 7px #E8D5A3;font-size:1.3rem;">
+            💛
+          </div>
+        </div>
+        <div style="flex:1;padding-left:1rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--text-dark);margin-bottom:0.5rem;">Growing in Grace</h3>
+          <p style="color:var(--text-light);font-size:1rem;line-height:1.7;">Each day brings new wonder. Watching her discover the world is the greatest privilege we have ever known.</p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 4 — Baptism -->
+      <div class="timeline-item reveal delay-4" style="display:flex;align-items:center;gap:2rem;position:relative;flex-direction:row-reverse;">
+        <div style="flex:1;text-align:left;padding-left:3rem;" class="hidden-mobile">
+          <div class="glass-card" style="padding:1.5rem;display:inline-block;min-width:220px;border-color:var(--gold);">
+            <span class="section-label" style="font-size:0.55rem;">Holy Baptism</span>
+            <p style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);" id="timelineBaptismDate">July 13, 2025</p>
+            <p style="font-size:0.9rem;color:var(--text-light);font-style:italic;">The sacred beginning</p>
+          </div>
+        </div>
+        <div style="position:relative;z-index:2;flex-shrink:0;">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--cream),0 0 0 7px var(--gold),0 0 20px rgba(201,169,110,0.4);font-size:1.3rem;">
+            ✝️
+          </div>
+        </div>
+        <div style="flex:1;padding-right:1rem;text-align:right;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-bottom:0.5rem;">The Baptism Day</h3>
+          <p style="color:var(--text-light);font-size:1rem;line-height:1.7;">We now invite you to witness this sacred moment as she receives the sacrament of Baptism — the most beautiful chapter of her story.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EVENT DETAILS SECTION ==================== -->
+<section id="details" style="padding:7rem 2rem;background:linear-gradient(160deg,#EEF5FB,var(--cream) 40%,#FFF9F0);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="text-center reveal" style="margin-bottom:4rem;">
+      <span class="section-label">The Celebration</span>
+      <h2 class="section-title">Event Details</h2>
+      <p class="section-subtitle" id="eventSubtitle">A sacred and joyful occasion for family and friends</p>
+    </div>
+
+    <!-- Main Info Cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:3rem;">
+      
+      <div class="glass-card reveal delay-1" style="padding:2rem;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div class="event-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="var(--gold)"/></svg>
+          </div>
+          <div>
+            <span class="section-label" style="font-size:0.55rem;">The Baby</span>
+            <p style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--text-dark);font-weight:600;" id="detailBabyName">Sofia Isabella</p>
+            <p style="font-size:0.9rem;color:var(--text-light);font-style:italic;" id="detailBabyNickname">Our precious angel</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card reveal delay-2" style="padding:2rem;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div class="event-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="var(--gold)"/></svg>
+          </div>
+          <div>
+            <span class="section-label" style="font-size:0.55rem;">Parents</span>
+            <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="detailMother">Maria Santos</p>
+            <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="detailFather">& Juan Santos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card reveal delay-3" style="padding:2rem;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div class="event-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" fill="var(--gold)"/></svg>
+          </div>
+          <div>
+            <span class="section-label" style="font-size:0.55rem;">Date & Time</span>
+            <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="detailDate">Sunday, July 13, 2025</p>
+            <p style="font-size:0.9rem;color:var(--text-light);" id="detailTime">10:00 AM · Holy Mass</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card reveal delay-4" style="padding:2rem;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div class="event-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="var(--gold)"/></svg>
+          </div>
+          <div>
+            <span class="section-label" style="font-size:0.55rem;">Church</span>
+            <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="detailChurch">Saint Michael's Parish</p>
+            <p style="font-size:0.9rem;color:var(--text-light);" id="detailChurchAddr">1234 Holy Road, Manila</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card reveal delay-5" style="padding:2rem;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div class="event-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" fill="var(--gold)"/></svg>
+          </div>
+          <div>
+            <span class="section-label" style="font-size:0.55rem;">Reception</span>
+            <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="detailVenue">Grand Ballroom, The Manila Hotel</p>
+            <p style="font-size:0.9rem;color:var(--text-light);" id="detailReceptionTime">12:00 PM · Lunch Reception</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card reveal delay-6" style="padding:2rem;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div class="event-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="var(--gold)"/></svg>
+          </div>
+          <div>
+            <span class="section-label" style="font-size:0.55rem;">Contact</span>
+            <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="detailContact">+63 917 123 4567</p>
+            <p style="font-size:0.9rem;color:var(--text-light);" id="detailRSVPDeadline">RSVP by July 1, 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Godparents Card -->
+    <div class="glass-card reveal" style="padding:2.5rem;">
+      <div class="text-center" style="margin-bottom:2rem;">
+        <span class="section-label">Ninong & Ninang</span>
+        <h3 style="font-family:'Cinzel',serif;font-size:1.5rem;color:var(--text-dark);">Beloved Godparents</h3>
+      </div>
+      <div id="godparentsList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;">
+        <div style="text-align:center;padding:1rem;">
+          <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--cream));margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold-light);font-size:1.3rem;">👨</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--text-dark);font-size:1.1rem;">Roberto Cruz</p>
+          <p style="font-size:0.8rem;color:var(--gold);font-family:'Montserrat',sans-serif;letter-spacing:0.1em;">NINONG</p>
+        </div>
+        <div style="text-align:center;padding:1rem;">
+          <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--sky-light),var(--cream));margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--sky);font-size:1.3rem;">👩</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--text-dark);font-size:1.1rem;">Anita Reyes</p>
+          <p style="font-size:0.8rem;color:var(--sky-dark);font-family:'Montserrat',sans-serif;letter-spacing:0.1em;">NINANG</p>
+        </div>
+        <div style="text-align:center;padding:1rem;">
+          <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--cream));margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold-light);font-size:1.3rem;">👨</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--text-dark);font-size:1.1rem;">Carlos Mendez</p>
+          <p style="font-size:0.8rem;color:var(--gold);font-family:'Montserrat',sans-serif;letter-spacing:0.1em;">NINONG</p>
+        </div>
+        <div style="text-align:center;padding:1rem;">
+          <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--sky-light),var(--cream));margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--sky);font-size:1.3rem;">👩</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--text-dark);font-size:1.1rem;">Luz Fernandez</p>
+          <p style="font-size:0.8rem;color:var(--sky-dark);font-family:'Montserrat',sans-serif;letter-spacing:0.1em;">NINANG</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COUNTDOWN TIMER ==================== -->
+<section id="countdown" style="padding:7rem 2rem;background:linear-gradient(160deg,var(--cream-dark),var(--cream));position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,169,110,0.08),transparent 70%);pointer-events:none;"></div>
+  <div style="max-width:800px;margin:0 auto;text-align:center;">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <span class="section-label">The Wait Is Almost Over</span>
+      <h2 class="section-title">Counting Down to the Big Day</h2>
+    </div>
+    <div class="reveal delay-2">
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <div class="glass-card glow" style="padding:2rem 2.5rem;min-width:130px;">
+          <span class="countdown-digit" id="cdDays">00</span>
+          <p class="countdown-label">Days</p>
+        </div>
+        <div style="display:flex;align-items:center;font-size:2rem;color:var(--gold);font-family:'Cinzel',serif;padding:0 0.5rem;">:</div>
+        <div class="glass-card glow" style="padding:2rem 2.5rem;min-width:130px;">
+          <span class="countdown-digit" id="cdHours">00</span>
+          <p class="countdown-label">Hours</p>
+        </div>
+        <div style="display:flex;align-items:center;font-size:2rem;color:var(--gold);font-family:'Cinzel',serif;padding:0 0.5rem;">:</div>
+        <div class="glass-card glow" style="padding:2rem 2.5rem;min-width:130px;">
+          <span class="countdown-digit" id="cdMins">00</span>
+          <p class="countdown-label">Minutes</p>
+        </div>
+        <div style="display:flex;align-items:center;font-size:2rem;color:var(--gold);font-family:'Cinzel',serif;padding:0 0.5rem;">:</div>
+        <div class="glass-card glow" style="padding:2rem 2.5rem;min-width:130px;">
+          <span class="countdown-digit" id="cdSecs">00</span>
+          <p class="countdown-label">Seconds</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal delay-4" style="margin-top:3rem;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--text-light);" id="countdownEventLine">Until Sofia Isabella's Holy Baptism</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALLERY SECTION ==================== -->
+<section id="gallery" style="padding:7rem 2rem;background:var(--cream);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center reveal" style="margin-bottom:4rem;">
+      <span class="section-label">Cherished Moments</span>
+      <h2 class="section-title">Memories of Our Little Blessing</h2>
+      <p class="section-subtitle">Every photo a prayer, every smile a miracle</p>
+    </div>
+    
+    <div class="gallery-grid reveal" id="galleryGrid">
+      <!-- Gallery items filled by JS or Admin -->
+    </div>
+
+    <!-- Upload area for admin -->
+    <div id="galleryUploadArea" style="display:none;margin-top:2rem;text-align:center;">
+      <label style="cursor:pointer;display:inline-flex;align-items:center;gap:0.75rem;padding:1rem 2rem;border:2px dashed var(--gold);border-radius:12px;color:var(--gold-dark);font-family:'Montserrat',sans-serif;font-size:0.75rem;letter-spacing:0.15em;">
+        <span style="font-size:1.5rem;">📁</span> ADD GALLERY PHOTOS
+        <input type="file" multiple accept="image/*" id="galleryUpload" style="display:none;" onchange="handleGalleryUpload(event)">
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIDEO SECTION ==================== -->
+<section id="videos" style="padding:7rem 2rem;background:linear-gradient(160deg,#EEF5FB,var(--cream));">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="text-center reveal" style="margin-bottom:4rem;">
+      <span class="section-label">Precious Moments</span>
+      <h2 class="section-title">Baby's Special Videos</h2>
+      <p class="section-subtitle">Moving memories we treasure forever</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+      <div class="video-card glass-card reveal delay-1" id="videoCard1" style="aspect-ratio:16/9;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+          <div class="video-play-btn">▶</div>
+          <p style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--text-mid);letter-spacing:0.1em;" id="videoTitle1">Baby's First Smile</p>
+        </div>
+      </div>
+      <div class="video-card glass-card reveal delay-2" id="videoCard2" style="aspect-ratio:16/9;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+          <div class="video-play-btn">▶</div>
+          <p style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--text-mid);letter-spacing:0.1em;" id="videoTitle2">Precious Moments</p>
+        </div>
+      </div>
+      <div class="video-card glass-card reveal delay-3" id="videoCard3" style="aspect-ratio:16/9;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+          <div class="video-play-btn">▶</div>
+          <p style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--text-mid);letter-spacing:0.1em;" id="videoTitle3">Family Blessing</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PARENTS SECTION ==================== -->
+<section id="parents" style="padding:7rem 2rem;background:var(--cream) bg-pattern;">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <div class="reveal" style="margin-bottom:4rem;">
+      <span class="section-label">With All Our Love</span>
+      <h2 class="section-title">The Proud Parents</h2>
+      <p class="section-subtitle">Grateful hearts, overflowing with joy</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;">
+      
+      <div class="parent-card reveal delay-1">
+        <div class="glass-card" style="padding:2.5rem 2rem;">
+          <div class="parent-photo-placeholder" id="motherPhotoWrapper">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="20" r="14" fill="rgba(168,200,232,0.5)"/><path d="M5 58 C5 40 55 40 55 58" fill="rgba(168,200,232,0.3)"/><text x="30" y="24" text-anchor="middle" font-size="18" fill="rgba(107,163,200,0.8)">♀</text></svg>
+          </div>
+          <h3 style="font-family:'Cinzel',serif;font-size:1.4rem;color:var(--text-dark);margin-bottom:0.3rem;" id="motherNameDisplay">Maria Santos</h3>
+          <p style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--sky-dark);font-family:'Montserrat',sans-serif;margin-bottom:1rem;">Mother</p>
+          <p style="font-style:italic;color:var(--text-light);line-height:1.7;font-size:1rem;" id="motherMessageDisplay">Every day with you is a blessing beyond words. You are my heart walking outside of me.</p>
+        </div>
+      </div>
+
+      <div class="parent-card reveal delay-3">
+        <div class="glass-card" style="padding:2.5rem 2rem;">
+          <div class="parent-photo-placeholder" id="fatherPhotoWrapper">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="20" r="14" fill="rgba(201,169,110,0.5)"/><path d="M5 58 C5 40 55 40 55 58" fill="rgba(201,169,110,0.3)"/><text x="30" y="24" text-anchor="middle" font-size="18" fill="rgba(155,123,69,0.8)">♂</text></svg>
+          </div>
+          <h3 style="font-family:'Cinzel',serif;font-size:1.4rem;color:var(--text-dark);margin-bottom:0.3rem;" id="fatherNameDisplay">Juan Santos</h3>
+          <p style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-family:'Montserrat',sans-serif;margin-bottom:1rem;">Father</p>
+          <p style="font-style:italic;color:var(--text-light);line-height:1.7;font-size:1rem;" id="fatherMessageDisplay">You have made me understand the meaning of unconditional love. I will always be your protector.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BIBLE VERSE SECTION ==================== -->
+<section class="verse-section" style="padding:8rem 2rem;">
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+    <!-- Animated rays -->
+    <div id="verseRays"></div>
+  </div>
+  
+  <div style="max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:2;">
+    <div class="reveal" style="margin-bottom:2rem;">
+      <svg width="50" height="60" viewBox="0 0 50 60" fill="none" style="margin:0 auto 2rem;display:block;">
+        <rect x="18" y="0" width="14" height="60" rx="3" fill="rgba(201,169,110,0.6)"/>
+        <rect x="5" y="15" width="40" height="14" rx="3" fill="rgba(201,169,110,0.6)"/>
+      </svg>
+    </div>
+    <blockquote class="reveal delay-2" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.8rem);font-style:italic;color:white;line-height:1.5;font-weight:300;margin-bottom:2rem;" id="bibleVerseText">
+      "Train up a child in the way he should go; even when he is old he will not depart from it."
+    </blockquote>
+    <p class="reveal delay-3" style="font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.3em;color:var(--gold);" id="bibleVerseRef">— Proverbs 22:6</p>
+    
+    <!-- Ornament -->
+    <div class="reveal delay-4" style="margin-top:3rem;display:flex;align-items:center;justify-content:center;gap:1.5rem;">
+      <div style="width:60px;height:1px;background:rgba(201,169,110,0.4);"></div>
+      <div style="color:var(--gold);font-size:1.2rem;">✦</div>
+      <div style="width:60px;height:1px;background:rgba(201,169,110,0.4);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GIFT SECTION ==================== -->
+<section id="gifts" style="padding:7rem 2rem;background:linear-gradient(160deg,var(--cream),#F0F5FF);">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <span class="section-label">Blessings & Gifts</span>
+      <h2 class="section-title">Gift Information</h2>
+    </div>
+    
+    <div class="glass-card reveal delay-2" style="padding:3rem 2rem;max-width:700px;margin:0 auto;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--text-mid);line-height:1.8;margin-bottom:2.5rem;" id="giftMessage">
+        Your presence is the greatest gift, but if you wish to bless our child with something special, we gratefully accept the following:
+      </p>
+      
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:2rem;">
+        <!-- GCash Card -->
+        <div style="text-align:center;">
+          <div class="qr-placeholder" id="gcashQR">
+            <div style="text-align:center;">
+              <div style="width:80px;height:80px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <div style="background:var(--gold);border-radius:3px;"></div>
+                <div style="background:var(--gold-light);border-radius:3px;"></div>
+                <div style="background:var(--gold-light);border-radius:3px;"></div>
+                <div style="background:var(--gold);border-radius:3px;"></div>
+              </div>
+              <p style="font-size:0.7rem;color:var(--gold-dark);margin-top:0.5rem;font-family:'Montserrat',sans-serif;letter-spacing:0.1em;">GCash QR</p>
+            </div>
+          </div>
+          <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);margin-top:1rem;" id="gcashName">Maria Santos</p>
+          <p style="font-size:0.9rem;color:var(--text-light);" id="gcashNumber">0917-123-4567</p>
+        </div>
+
+        <!-- Bank Card -->
+        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="padding:1.5rem 2rem;border:1px solid rgba(201,169,110,0.3);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,0.8),rgba(253,248,240,0.8));width:100%;">
+            <p style="font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);font-family:'Montserrat',sans-serif;text-transform:uppercase;margin-bottom:0.5rem;">Bank Transfer</p>
+            <p style="font-family:'Cinzel',serif;font-size:0.95rem;color:var(--text-dark);" id="bankName">BDO / BPI</p>
+            <p style="font-size:0.85rem;color:var(--text-light);margin-top:0.3rem;" id="bankAccount">Account: 1234-5678-9012</p>
+            <p style="font-size:0.85rem;color:var(--text-light);" id="bankAccountName">Maria C. Santos</p>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-light);margin-top:1rem;font-style:italic;" id="giftNote">For Sofia's future ✨</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MAP SECTION ==================== -->
+<section id="maps" style="padding:7rem 2rem;background:var(--cream);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="text-center reveal" style="margin-bottom:4rem;">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Venue Locations</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;">
+      
+      <div class="reveal delay-1">
+        <div class="glass-card" style="padding:1.5rem;margin-bottom:1rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
+            <div class="event-icon-circle" style="width:36px;height:36px;"><span style="font-size:1rem;">⛪</span></div>
+            <div>
+              <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="mapChurchName">Saint Michael's Parish</p>
+              <p style="font-size:0.85rem;color:var(--text-light);" id="mapChurchAddr">1234 Holy Road, Manila</p>
+            </div>
+          </div>
+          <a id="mapChurchLink" href="https://maps.google.com/?q=Manila+Philippines" target="_blank" class="btn-primary" style="display:inline-block;padding:0.6rem 1.5rem;font-size:0.65rem;margin-top:0.5rem;"><span>Open in Maps</span></a>
+        </div>
+        <div class="map-container">
+          <iframe id="churchMapFrame" src="https://maps.google.com/maps?q=Manila+Cathedral&output=embed&z=15" width="100%" height="250" style="border:0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="reveal delay-3">
+        <div class="glass-card" style="padding:1.5rem;margin-bottom:1rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
+            <div class="event-icon-circle" style="width:36px;height:36px;"><span style="font-size:1rem;">🏛</span></div>
+            <div>
+              <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);" id="mapVenueName">Grand Ballroom, The Manila Hotel</p>
+              <p style="font-size:0.85rem;color:var(--text-light);" id="mapVenueAddr">One Rizal Park, Manila</p>
+            </div>
+          </div>
+          <a id="mapVenueLink" href="https://maps.google.com/?q=Manila+Hotel" target="_blank" class="btn-primary" style="display:inline-block;padding:0.6rem 1.5rem;font-size:0.65rem;margin-top:0.5rem;"><span>Get Directions</span></a>
+        </div>
+        <div class="map-container">
+          <iframe id="venueMapFrame" src="https://maps.google.com/maps?q=Manila+Hotel+Philippines&output=embed&z=15" width="100%" height="250" style="border:0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RSVP SECTION ==================== -->
+<section id="rsvp" style="padding:7rem 2rem;background:linear-gradient(160deg,#EEF5FB,var(--cream));">
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="text-center reveal" style="margin-bottom:3rem;">
+      <span class="section-label">Join the Celebration</span>
+      <h2 class="section-title">RSVP</h2>
+      <p class="section-subtitle">Please let us know you're coming</p>
+    </div>
+
+    <div class="glass-card reveal delay-2" style="padding:3rem 2rem;">
+      <div class="form-group">
+        <label class="form-label">Your Full Name *</label>
+        <input type="text" class="form-input" id="rsvpName" placeholder="e.g. José & Maria Cruz">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Number of Guests *</label>
+        <input type="number" class="form-input" id="rsvpGuests" placeholder="e.g. 2" min="1" max="10">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contact Number</label>
+        <input type="tel" class="form-input" id="rsvpContact" placeholder="+63 9XX XXX XXXX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Special Message</label>
+        <textarea class="form-input" id="rsvpMessage" placeholder="Leave a blessing or message for the family..."></textarea>
+      </div>
+      <button onclick="submitRSVP()" class="btn-primary" style="width:100%;padding:1.2rem;font-size:0.8rem;letter-spacing:0.3em;"><span>✦ CONFIRM ATTENDANCE ✦</span></button>
+    </div>
+
+    <!-- RSVP List -->
+    <div id="rsvpList" style="margin-top:3rem;display:none;">
+      <div class="reveal">
+        <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;color:var(--text-dark);margin-bottom:1.5rem;text-align:center;">
+          Guests Who Will Celebrate With Us
+        </h3>
+        <div class="glass-card" style="overflow:hidden;" id="rsvpEntries"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer style="padding:4rem 2rem;background:linear-gradient(160deg,#1a2a3a,#0d1520);text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,169,110,0.1),transparent 60%);pointer-events:none;"></div>
+  <div style="position:relative;z-index:2;">
+    <div style="margin-bottom:2rem;">
+      <svg width="40" height="48" viewBox="0 0 40 48" fill="none" style="margin:0 auto 1.5rem;display:block;">
+        <rect x="16" y="0" width="8" height="48" rx="2" fill="rgba(201,169,110,0.7)"/>
+        <rect x="4" y="12" width="32" height="8" rx="2" fill="rgba(201,169,110,0.7)"/>
+      </svg>
+    </div>
+    <h2 style="font-family:'Cinzel',serif;font-size:1.8rem;color:white;margin-bottom:0.5rem;font-weight:400;" id="footerName">Sofia Isabella</h2>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:rgba(201,169,110,0.8);margin-bottom:2rem;">Holy Baptism · <span id="footerDate">July 13, 2025</span></p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:2rem;">
+      <div style="width:60px;height:1px;background:rgba(201,169,110,0.3);"></div>
+      <span style="color:rgba(201,169,110,0.6);font-size:0.8rem;">✦</span>
+      <div style="width:60px;height:1px;background:rgba(201,169,110,0.3);"></div>
+    </div>
+    <p style="font-family:'Montserrat',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:rgba(255,255,255,0.3);">MADE WITH LOVE · ALL RIGHTS RESERVED</p>
+  </div>
+</footer>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div id="admin-panel">
+  <div class="admin-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+      <h2 style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--text-dark);">⚙ Admin Dashboard</h2>
+      <button onclick="closeAdmin()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-light);">✕</button>
+    </div>
+    
+    <!-- Tabs -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;padding:0.5rem;background:var(--cream-dark);border-radius:25px;">
+      <button class="admin-tab-btn active" onclick="switchTab('info')">Details</button>
+      <button class="admin-tab-btn" onclick="switchTab('media')">Photos</button>
+      <button class="admin-tab-btn" onclick="switchTab('godparents')">Godparents</button>
+      <button class="admin-tab-btn" onclick="switchTab('gifts')">Gifts</button>
+      <button class="admin-tab-btn" onclick="switchTab('verse')">Verse</button>
+      <button class="admin-tab-btn" onclick="switchTab('rsvps')">RSVPs</button>
+    </div>
+
+    <!-- Tab: Info -->
+    <div id="tab-info" class="admin-tab">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="admin-field" style="grid-column:1/-1">
+          <label>Baby Name</label>
+          <input type="text" id="aBabyName" value="Sofia Isabella" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Mother's Name</label>
+          <input type="text" id="aMother" value="Maria Santos" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Father's Name</label>
+          <input type="text" id="aFather" value="Juan Santos" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Baptism Date</label>
+          <input type="date" id="aBaptismDate" value="2025-07-13" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Time</label>
+          <input type="text" id="aTime" value="10:00 AM · Holy Mass" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field" style="grid-column:1/-1">
+          <label>Church Name</label>
+          <input type="text" id="aChurch" value="Saint Michael's Parish" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field" style="grid-column:1/-1">
+          <label>Church Address</label>
+          <input type="text" id="aChurchAddr" value="1234 Holy Road, Manila" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field" style="grid-column:1/-1">
+          <label>Reception Venue</label>
+          <input type="text" id="aVenue" value="Grand Ballroom, The Manila Hotel" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field" style="grid-column:1/-1">
+          <label>Reception Time</label>
+          <input type="text" id="aReceptionTime" value="12:00 PM · Lunch Reception" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Contact Number</label>
+          <input type="text" id="aContact" value="+63 917 123 4567" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>RSVP Deadline</label>
+          <input type="text" id="aRSVPDeadline" value="RSVP by July 1, 2025" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Mother's Message</label>
+          <textarea id="aMotherMsg" oninput="liveUpdate()">Every day with you is a blessing beyond words. You are my heart walking outside of me.</textarea>
+        </div>
+        <div class="admin-field">
+          <label>Father's Message</label>
+          <textarea id="aFatherMsg" oninput="liveUpdate()">You have made me understand the meaning of unconditional love. I will always be your protector.</textarea>
+        </div>
+        <div class="admin-field">
+          <label>Birth Date (Timeline)</label>
+          <input type="text" id="aBirthDate" value="January 15, 2025" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Weight & Length</label>
+          <input type="text" id="aWeight" value="3.4 kg · 52 cm" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field" style="grid-column:1/-1">
+          <label>Milestone</label>
+          <input type="text" id="aMilestone" value="First smile at 6 weeks" oninput="liveUpdate()">
+        </div>
+      </div>
+      <button onclick="saveAllData()" class="btn-primary" style="margin-top:1.5rem;width:100%;padding:1rem;font-size:0.75rem;"><span>💾 Save All Changes</span></button>
+    </div>
+
+    <!-- Tab: Media -->
+    <div id="tab-media" class="admin-tab" style="display:none;">
+      <div style="display:grid;gap:1.5rem;">
+        <div class="admin-field">
+          <label>Baby Cover Photo (Hero)</label>
+          <input type="file" accept="image/*" onchange="uploadMedia(event,'heroBaby')">
+        </div>
+        <div class="admin-field">
+          <label>Mother's Photo</label>
+          <input type="file" accept="image/*" onchange="uploadMedia(event,'mother')">
+        </div>
+        <div class="admin-field">
+          <label>Father's Photo</label>
+          <input type="file" accept="image/*" onchange="uploadMedia(event,'father')">
+        </div>
+        <div class="admin-field">
+          <label>Gallery Photos (Multiple)</label>
+          <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event)">
+        </div>
+        <div class="admin-field">
+          <label>GCash QR Photo</label>
+          <input type="file" accept="image/*" onchange="uploadMedia(event,'gcash')">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Godparents -->
+    <div id="tab-godparents" class="admin-tab" style="display:none;">
+      <div id="godparentsAdmin" style="display:grid;gap:1rem;"></div>
+      <button onclick="addGodparent()" class="btn-primary" style="margin-top:1rem;padding:0.8rem 1.5rem;font-size:0.7rem;"><span>+ Add Godparent</span></button>
+      <button onclick="saveGodparents()" class="btn-primary" style="margin-top:0.5rem;padding:0.8rem 1.5rem;font-size:0.7rem;margin-left:0.5rem;"><span>💾 Save</span></button>
+    </div>
+
+    <!-- Tab: Gifts -->
+    <div id="tab-gifts" class="admin-tab" style="display:none;">
+      <div style="display:grid;gap:1rem;">
+        <div class="admin-field">
+          <label>Gift Message</label>
+          <textarea id="aGiftMessage" oninput="liveUpdate()">Your presence is the greatest gift, but if you wish to bless our child with something special, we gratefully accept the following:</textarea>
+        </div>
+        <div class="admin-field">
+          <label>GCash Name</label>
+          <input type="text" id="aGcashName" value="Maria Santos" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>GCash Number</label>
+          <input type="text" id="aGcashNum" value="0917-123-4567" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Bank Name</label>
+          <input type="text" id="aBankName" value="BDO / BPI" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Bank Account Number</label>
+          <input type="text" id="aBankAccount" value="Account: 1234-5678-9012" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Bank Account Name</label>
+          <input type="text" id="aBankAccountName" value="Maria C. Santos" oninput="liveUpdate()">
+        </div>
+        <div class="admin-field">
+          <label>Gift Note</label>
+          <input type="text" id="aGiftNote" value="For Sofia's future ✨" oninput="liveUpdate()">
+        </div>
+      </div>
+      <button onclick="saveAllData()" class="btn-primary" style="margin-top:1.5rem;width:100%;padding:1rem;font-size:0.75rem;"><span>💾 Save</span></button>
+    </div>
+
+    <!-- Tab: Verse -->
+    <div id="tab-verse" class="admin-tab" style="display:none;">
+      <div style="display:grid;gap:1rem;">
+        <div class="admin-field">
+          <label>Bible Verse Text</label>
+          <textarea id="aBibleVerse" oninput="liveUpdate()">"Train up a child in the way he should go; even when he is old he will not depart from it."</textarea>
+        </div>
+        <div class="admin-field">
+          <label>Bible Verse Reference</label>
+          <input type="text" id="aBibleRef" value="— Proverbs 22:6" oninput="liveUpdate()">
+        </div>
+      </div>
+      <button onclick="saveAllData()" class="btn-primary" style="margin-top:1.5rem;width:100%;padding:1rem;font-size:0.75rem;"><span>💾 Save</span></button>
+    </div>
+
+    <!-- Tab: RSVPs -->
+    <div id="tab-rsvps" class="admin-tab" style="display:none;">
+      <div style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);">RSVP Responses</h3>
+        <button onclick="clearRSVPs()" style="background:none;border:1px solid #f44;color:#f44;padding:0.3rem 0.8rem;border-radius:6px;cursor:pointer;font-size:0.7rem;font-family:'Montserrat',sans-serif;">Clear All</button>
+      </div>
+      <div id="adminRSVPList" style="max-height:300px;overflow-y:auto;"></div>
+      <p id="totalGuests" style="margin-top:1rem;font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);text-align:right;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+
+// ======================== DATA & STATE ========================
+let siteData = {
+  babyName: 'Sofia Isabella',
+  mother: 'Maria Santos',
+  father: 'Juan Santos',
+  baptismDate: '2025-07-13',
+  time: '10:00 AM · Holy Mass',
+  church: "Saint Michael's Parish",
+  churchAddr: '1234 Holy Road, Manila',
+  venue: 'Grand Ballroom, The Manila Hotel',
+  receptionTime: '12:00 PM · Lunch Reception',
+  contact: '+63 917 123 4567',
+  rsvpDeadline: 'RSVP by July 1, 2025',
+  motherMsg: "Every day with you is a blessing beyond words. You are my heart walking outside of me.",
+  fatherMsg: "You have made me understand the meaning of unconditional love. I will always be your protector.",
+  birthDate: 'January 15, 2025',
+  weight: '3.4 kg · 52 cm',
+  milestone: 'First smile at 6 weeks',
+  bibleVerse: '"Train up a child in the way he should go; even when he is old he will not depart from it."',
+  bibleRef: '— Proverbs 22:6',
+  giftMessage: "Your presence is the greatest gift, but if you wish to bless our child with something special, we gratefully accept the following:",
+  gcashName: 'Maria Santos',
+  gcashNum: '0917-123-4567',
+  bankName: 'BDO / BPI',
+  bankAccount: 'Account: 1234-5678-9012',
+  bankAccountName: 'Maria C. Santos',
+  giftNote: "For Sofia's future ✨",
+  godparents: [
+    {name:'Roberto Cruz',role:'Ninong'},
+    {name:'Anita Reyes',role:'Ninang'},
+    {name:'Carlos Mendez',role:'Ninong'},
+    {name:'Luz Fernandez',role:'Ninang'}
+  ],
+  photos: {heroBaby:null,mother:null,father:null,gcash:null},
+  gallery: [],
+  rsvps: []
+};
+
+function loadData() {
+  const saved = localStorage.getItem('baptism_data');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      Object.assign(siteData, parsed);
+    } catch(e) {}
+  }
+}
+
+function saveData() {
+  localStorage.setItem('baptism_data', JSON.stringify(siteData));
+}
+
+// ======================== LOADER ========================
+window.addEventListener('load', () => {
+  loadData();
+  syncPageFromData();
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+    setTimeout(() => launchConfetti(), 800);
+  }, 2000);
+});
+
+// ======================== PARTICLES ========================
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['rgba(201,169,110,0.4)','rgba(232,213,163,0.5)','rgba(168,200,232,0.4)','rgba(255,255,255,0.6)'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 2;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*15+8}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+function createClouds() {
+  const container = document.getElementById('clouds');
+  for (let i = 0; i < 4; i++) {
+    const c = document.createElement('div');
+    c.className = 'cloud';
+    const w = Math.random()*150+80;
+    c.style.cssText = `
+      width:${w}px;height:${w*0.4}px;
+      top:${Math.random()*40+5}%;
+      animation-duration:${Math.random()*40+30}s;
+      animation-delay:${Math.random()*-40}s;
+    `;
+    container.appendChild(c);
+  }
+}
+
+function createLightRays() {
+  const container = document.getElementById('lightRays');
+  for (let i = 0; i < 8; i++) {
+    const r = document.createElement('div');
+    r.className = 'ray';
+    const angle = (i - 3.5) * 15;
+    r.style.cssText = `
+      height:80vh;
+      left:50%;
+      top:0;
+      transform:rotate(${angle}deg);
+      animation-delay:${i*0.5}s;
+      animation-duration:${3+i*0.4}s;
+    `;
+    container.appendChild(r);
+  }
+}
+
+function createSparkles() {
+  const container = document.getElementById('sparkles');
+  for (let i = 0; i < 15; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-duration:${Math.random()*3+2}s;
+      animation-delay:${Math.random()*3}s;
+      width:${Math.random()*4+2}px;
+      height:${Math.random()*4+2}px;
+    `;
+    container.appendChild(s);
+  }
+}
+
+function createVerseRays() {
+  const container = document.getElementById('verseRays');
+  for (let i = 0; i < 12; i++) {
+    const r = document.createElement('div');
+    const angle = (i - 5.5) * 15;
+    r.style.cssText = `
+      position:absolute;
+      width:2px;height:100vh;
+      left:50%;top:0;
+      background:linear-gradient(to bottom,transparent,rgba(201,169,110,0.15),transparent);
+      transform:rotate(${angle}deg);transform-origin:top center;
+      animation:rayShimmer ${3+i*0.3}s ease-in-out infinite;
+      animation-delay:${i*0.4}s;
+    `;
+    container.appendChild(r);
+  }
+}
+
+createParticles();
+createClouds();
+createLightRays();
+createSparkles();
+createVerseRays();
+
+// ======================== SCROLL ANIMATIONS ========================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+function initRevealObserver() {
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom').forEach(el => observer.observe(el));
+}
+initRevealObserver();
+
+// ======================== NAVBAR ========================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 80) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  
+  const progress = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progress-bar').style.width = progress + '%';
+});
+
+document.getElementById('navToggle').addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(253,248,240,0.97);backdrop-filter:blur(16px);padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(201,169,110,0.2);z-index:99;';
+  }
+});
+
+// ======================== COUNTDOWN ========================
+function updateCountdown() {
+  const target = new Date(siteData.baptismDate + 'T10:00:00');
+  const now = new Date();
+  const diff = target - now;
+  
+  if (diff <= 0) {
+    document.getElementById('cdDays').textContent = '00';
+    document.getElementById('cdHours').textContent = '00';
+    document.getElementById('cdMins').textContent = '00';
+    document.getElementById('cdSecs').textContent = '00';
+    return;
+  }
+  
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  
+  const fmt = n => String(n).padStart(2,'0');
+  
+  animateDigit('cdDays', fmt(days));
+  animateDigit('cdHours', fmt(hours));
+  animateDigit('cdMins', fmt(mins));
+  animateDigit('cdSecs', fmt(secs));
+}
+
+let prevDigits = {};
+function animateDigit(id, val) {
+  const el = document.getElementById(id);
+  if (prevDigits[id] !== val) {
+    el.style.transform = 'translateY(-10px)';
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.textContent = val;
+      el.style.transform = 'translateY(0)';
+      el.style.opacity = '1';
+    }, 150);
+    prevDigits[id] = val;
+  }
+}
+document.querySelectorAll('.countdown-digit').forEach(el => {
+  el.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+});
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ======================== GALLERY ========================
+const defaultGallery = [
+  {h:250,bg:'linear-gradient(135deg,var(--sky-light),var(--cream-dark))'},
+  {h:350,bg:'linear-gradient(135deg,var(--cream-dark),var(--gold-light))'},
+  {h:200,bg:'linear-gradient(135deg,var(--gold-light),var(--sky-light))'},
+  {h:300,bg:'linear-gradient(135deg,#FFF0F5,var(--sky-light))'},
+  {h:280,bg:'linear-gradient(135deg,var(--cream),var(--gold-light))'},
+  {h:220,bg:'linear-gradient(135deg,var(--sky-light),#FFF0F5)'},
+];
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+  const items = siteData.gallery.length > 0 ? siteData.gallery : defaultGallery;
+  
+  items.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item reveal';
+    div.style.transitionDelay = (i % 3) * 0.1 + 's';
+    
+    if (item.src) {
+      div.innerHTML = `
+        <img src="${item.src}" alt="Baby Photo ${i+1}" style="width:100%;display:block;border-radius:12px;">
+        <div class="gallery-overlay"><span style="color:white;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.9rem;">✦</span></div>
+      `;
+      div.onclick = () => openLightbox(item.src);
+    } else {
+      div.innerHTML = `
+        <div class="gallery-placeholder" style="height:${item.h||250}px;background:${item.bg||'var(--cream-dark)'};border-radius:12px;flex-direction:column;gap:0.5rem;">
+          <span style="font-size:2.5rem;">📸</span>
+          <p style="font-size:0.7rem;letter-spacing:0.2em;font-family:'Montserrat',sans-serif;color:var(--gold-dark);">PHOTO ${i+1}</p>
+        </div>
+      `;
+    }
+    grid.appendChild(div);
+  });
+  initRevealObserver();
+}
+renderGallery();
+
+function handleGalleryUpload(e) {
+  const files = Array.from(e.target.files);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      siteData.gallery.push({src: ev.target.result});
+      saveData();
+      renderGallery();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Lightbox
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget || e.target.id === 'lightbox-close') {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+});
+
+// ======================== MUSIC ========================
+const musicBtn = document.getElementById('music-btn');
+let musicPlaying = false;
+
+// Web Audio API ambient music
+let audioCtx = null;
+let musicNodes = [];
+
+function createAmbientMusic() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [261.63, 329.63, 392.00, 523.25, 261.63];
+  let time = audioCtx.currentTime;
+  
+  function playChord() {
+    if (!musicPlaying) return;
+    const gainNode = audioCtx.createGain();
+    gainNode.connect(audioCtx.destination);
+    gainNode.gain.setValueAtTime(0.04, time);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, time + 4);
+    
+    notes.slice(0,3).forEach(freq => {
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gainNode);
+      osc.start(time);
+      osc.stop(time + 4);
+    });
+    time += 3;
+    if (musicPlaying) setTimeout(playChord, 2800);
+  }
+  playChord();
+}
+
+musicBtn.addEventListener('click', () => {
+  musicPlaying = !musicPlaying;
+  if (musicPlaying) {
+    musicBtn.innerHTML = '⏸';
+    musicBtn.classList.add('playing');
+    createAmbientMusic();
+    showNotification('♪ Gentle music playing');
+  } else {
+    musicBtn.innerHTML = '♪';
+    musicBtn.classList.remove('playing');
+    if (audioCtx) { audioCtx.close(); audioCtx = null; }
+    showNotification('Music paused');
+  }
+});
+
+// ======================== THEME TOGGLE ========================
+const themeBtn = document.getElementById('theme-toggle');
+let darkMode = false;
+themeBtn.addEventListener('click', () => {
+  darkMode = !darkMode;
+  document.body.classList.toggle('dark-mode', darkMode);
+  themeBtn.textContent = darkMode ? '☀️' : '🌙';
+  showNotification(darkMode ? '🌙 Dark mode on' : '☀️ Light mode on');
+});
+
+// ======================== CONFETTI ========================
+function launchConfetti() {
+  const colors = ['#C9A96E','#E8D5A3','#A8C8E8','#FFD700','#FFF'];
+  for (let i = 0; i < 80; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti-piece';
+    const size = Math.random()*10+6;
+    conf.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${size}px;height:${size}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      animation-duration:${Math.random()*3+2}s;
+      animation-delay:${Math.random()*2}s;
+      opacity:0.8;
+    `;
+    document.body.appendChild(conf);
+    setTimeout(() => conf.remove(), 6000);
+  }
+}
+
+// ======================== RSVP ========================
+function submitRSVP() {
+  const name = document.getElementById('rsvpName').value.trim();
+  const guests = document.getElementById('rsvpGuests').value;
+  const contact = document.getElementById('rsvpContact').value.trim();
+  const msg = document.getElementById('rsvpMessage').value.trim();
+  
+  if (!name || !guests) {
+    showNotification('⚠ Please fill in name and guests');
+    return;
+  }
+  
+  const entry = {
+    name, guests, contact, msg,
+    date: new Date().toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})
+  };
+  siteData.rsvps.push(entry);
+  saveData();
+  renderRSVPs();
+  
+  document.getElementById('rsvpName').value = '';
+  document.getElementById('rsvpGuests').value = '';
+  document.getElementById('rsvpContact').value = '';
+  document.getElementById('rsvpMessage').value = '';
+  
+  showNotification('✓ RSVP confirmed! See you there ✦');
+  launchConfetti();
+  
+  document.getElementById('rsvpList').style.display = 'block';
+}
+
+function renderRSVPs() {
+  const container = document.getElementById('rsvpEntries');
+  container.innerHTML = siteData.rsvps.map(r => `
+    <div class="rsvp-entry">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <p style="font-family:'Cinzel',serif;font-size:1rem;color:var(--text-dark);">${r.name}</p>
+          <p style="font-size:0.85rem;color:var(--text-light);">${r.guests} guest${r.guests>1?'s':''} · ${r.date}</p>
+          ${r.msg ? `<p style="font-style:italic;font-size:0.9rem;color:var(--text-mid);margin-top:0.3rem;">"${r.msg}"</p>` : ''}
+        </div>
+        <div class="event-icon-circle" style="width:36px;height:36px;"><span style="font-size:1rem;">✓</span></div>
+      </div>
+    </div>
+  `).join('') || '<p style="padding:1rem;color:var(--text-light);text-align:center;font-style:italic;">No RSVPs yet</p>';
+  
+  if (siteData.rsvps.length > 0) {
+    document.getElementById('rsvpList').style.display = 'block';
+    initRevealObserver();
+  }
+}
+renderRSVPs();
+
+// ======================== ADMIN PANEL ========================
+document.getElementById('admin-toggle').addEventListener('click', openAdmin);
+
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('open');
+  syncAdminFromData();
+  renderAdminGodparents();
+  renderAdminRSVPs();
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+}
+
+document.getElementById('admin-panel').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeAdmin();
+});
+
+function switchTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.style.display = 'none');
+  document.getElementById('tab-' + tab).style.display = 'block';
+  document.querySelectorAll('.admin-tab-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(tab) || 
+      (tab==='info'&&b.textContent==='Details') ||
+      (tab==='godparents'&&b.textContent==='Godparents') ||
+      (tab==='verse'&&b.textContent==='Verse') ||
+      (tab==='rsvps'&&b.textContent==='RSVPs') ||
+      (tab==='gifts'&&b.textContent==='Gifts') ||
+      (tab==='media'&&b.textContent==='Photos')
+    );
+  });
+  if (tab === 'rsvps') renderAdminRSVPs();
+}
+
+function syncAdminFromData() {
+  document.getElementById('aBabyName').value = siteData.babyName;
+  document.getElementById('aMother').value = siteData.mother;
+  document.getElementById('aFather').value = siteData.father;
+  document.getElementById('aBaptismDate').value = siteData.baptismDate;
+  document.getElementById('aTime').value = siteData.time;
+  document.getElementById('aChurch').value = siteData.church;
+  document.getElementById('aChurchAddr').value = siteData.churchAddr;
+  document.getElementById('aVenue').value = siteData.venue;
+  document.getElementById('aReceptionTime').value = siteData.receptionTime;
+  document.getElementById('aContact').value = siteData.contact;
+  document.getElementById('aRSVPDeadline').value = siteData.rsvpDeadline;
+  document.getElementById('aMotherMsg').value = siteData.motherMsg;
+  document.getElementById('aFatherMsg').value = siteData.fatherMsg;
+  document.getElementById('aBirthDate').value = siteData.birthDate;
+  document.getElementById('aWeight').value = siteData.weight;
+  document.getElementById('aMilestone').value = siteData.milestone;
+  document.getElementById('aBibleVerse').value = siteData.bibleVerse;
+  document.getElementById('aBibleRef').value = siteData.bibleRef;
+  document.getElementById('aGiftMessage').value = siteData.giftMessage;
+  document.getElementById('aGcashName').value = siteData.gcashName;
+  document.getElementById('aGcashNum').value = siteData.gcashNum;
+  document.getElementById('aBankName').value = siteData.bankName;
+  document.getElementById('aBankAccount').value = siteData.bankAccount;
+  document.getElementById('aBankAccountName').value = siteData.bankAccountName;
+  document.getElementById('aGiftNote').value = siteData.giftNote;
+}
+
+function liveUpdate() {
+  siteData.babyName = document.getElementById('aBabyName').value;
+  siteData.mother = document.getElementById('aMother').value;
+  siteData.father = document.getElementById('aFather').value;
+  siteData.baptismDate = document.getElementById('aBaptismDate').value;
+  siteData.time = document.getElementById('aTime').value;
+  siteData.church = document.getElementById('aChurch').value;
+  siteData.churchAddr = document.getElementById('aChurchAddr').value;
+  siteData.venue = document.getElementById('aVenue').value;
+  siteData.receptionTime = document.getElementById('aReceptionTime').value;
+  siteData.contact = document.getElementById('aContact').value;
+  siteData.rsvpDeadline = document.getElementById('aRSVPDeadline').value;
+  siteData.motherMsg = document.getElementById('aMotherMsg').value;
+  siteData.fatherMsg = document.getElementById('aFatherMsg').value;
+  siteData.birthDate = document.getElementById('aBirthDate').value;
+  siteData.weight = document.getElementById('aWeight').value;
+  siteData.milestone = document.getElementById('aMilestone').value;
+  siteData.bibleVerse = document.getElementById('aBibleVerse').value;
+  siteData.bibleRef = document.getElementById('aBibleRef').value;
+  siteData.giftMessage = document.getElementById('aGiftMessage').value;
+  siteData.gcashName = document.getElementById('aGcashName').value;
+  siteData.gcashNum = document.getElementById('aGcashNum').value;
+  siteData.bankName = document.getElementById('aBankName').value;
+  siteData.bankAccount = document.getElementById('aBankAccount').value;
+  siteData.bankAccountName = document.getElementById('aBankAccountName').value;
+  siteData.giftNote = document.getElementById('aGiftNote').value;
+  syncPageFromData();
+}
+
+function syncPageFromData() {
+  const d = siteData;
+  const set = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+  
+  set('heroName', d.babyName);
+  set('heroEventLabel', formatDate(d.baptismDate) + ' · ' + d.church);
+  set('detailBabyName', d.babyName);
+  set('detailMother', d.mother);
+  set('detailFather', '& ' + d.father);
+  set('detailDate', formatDate(d.baptismDate));
+  set('detailTime', d.time);
+  set('detailChurch', d.church);
+  set('detailChurchAddr', d.churchAddr);
+  set('detailVenue', d.venue);
+  set('detailReceptionTime', d.receptionTime);
+  set('detailContact', d.contact);
+  set('detailRSVPDeadline', d.rsvpDeadline);
+  set('motherNameDisplay', d.mother);
+  set('fatherNameDisplay', d.father);
+  set('motherMessageDisplay', d.motherMsg);
+  set('fatherMessageDisplay', d.fatherMsg);
+  set('timelineBirthDate', d.birthDate);
+  set('timelineBirthDateM', d.birthDate);
+  set('timelineWeight', d.weight);
+  set('timelineMilestone', d.milestone);
+  set('timelineBaptismDate', formatDate(d.baptismDate));
+  set('bibleVerseText', d.bibleVerse);
+  set('bibleVerseRef', d.bibleRef);
+  set('giftMessage', d.giftMessage);
+  set('gcashName', d.gcashName);
+  set('gcashNumber', d.gcashNum);
+  set('bankName', d.bankName);
+  set('bankAccount', d.bankAccount);
+  set('bankAccountName', d.bankAccountName);
+  set('giftNote', d.giftNote);
+  set('footerName', d.babyName);
+  set('footerDate', formatDate(d.baptismDate));
+  set('countdownEventLine', 'Until ' + d.babyName + "'s Holy Baptism");
+  set('mapChurchName', d.church);
+  set('mapChurchAddr', d.churchAddr);
+  set('mapVenueName', d.venue);
+  
+  // Photos
+  if (d.photos.heroBaby) {
+    const w = document.getElementById('heroBabyPhotoWrapper');
+    if (w) w.innerHTML = `<img src="${d.photos.heroBaby}" class="hero-photo" alt="Baby Photo">`;
+  }
+  if (d.photos.mother) {
+    const w = document.getElementById('motherPhotoWrapper');
+    if (w) w.innerHTML = `<img src="${d.photos.mother}" class="parent-photo" alt="Mother">`;
+  }
+  if (d.photos.father) {
+    const w = document.getElementById('fatherPhotoWrapper');
+    if (w) w.innerHTML = `<img src="${d.photos.father}" class="parent-photo" alt="Father">`;
+  }
+  if (d.photos.gcash) {
+    const w = document.getElementById('gcashQR');
+    if (w) w.innerHTML = `<img src="${d.photos.gcash}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">`;
+  }
+  
+  // Godparents
+  renderGodparents();
+  updateCountdown();
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  try {
+    const d = new Date(dateStr + 'T12:00:00');
+    return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  } catch { return dateStr; }
+}
+
+// ======================== GODPARENTS ========================
+let godparentsData = [];
+
+function renderGodparents() {
+  const list = document.getElementById('godparentsList');
+  if (!list) return;
+  const gps = siteData.godparents;
+  list.innerHTML = gps.map((gp,i) => `
+    <div style="text-align:center;padding:1rem;">
+      <div style="width:50px;height:50px;border-radius:50%;background:${gp.role.toLowerCase().includes('ninong') ? 'linear-gradient(135deg,var(--gold-light),var(--cream))' : 'linear-gradient(135deg,var(--sky-light),var(--cream))'};margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;border:1px solid ${gp.role.toLowerCase().includes('ninong') ? 'var(--gold-light)' : 'var(--sky)'};font-size:1.3rem;">${gp.role.toLowerCase().includes('ninong') ? '👨' : '👩'}</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--text-dark);font-size:1.1rem;">${gp.name}</p>
+      <p style="font-size:0.8rem;color:${gp.role.toLowerCase().includes('ninong') ? 'var(--gold)' : 'var(--sky-dark)'};font-family:'Montserrat',sans-serif;letter-spacing:0.1em;">${gp.role.toUpperCase()}</p>
+    </div>
+  `).join('');
+}
+
+function renderAdminGodparents() {
+  const container = document.getElementById('godparentsAdmin');
+  container.innerHTML = siteData.godparents.map((gp,i) => `
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:0.5rem;align-items:center;">
+      <div class="admin-field" style="margin:0;">
+        <input type="text" value="${gp.name}" oninput="siteData.godparents[${i}].name=this.value" placeholder="Full Name">
+      </div>
+      <div class="admin-field" style="margin:0;">
+        <select onchange="siteData.godparents[${i}].role=this.value">
+          <option ${gp.role==='Ninong'?'selected':''}>Ninong</option>
+          <option ${gp.role==='Ninang'?'selected':''}>Ninang</option>
+        </select>
+      </div>
+      <button onclick="removeGodparent(${i})" style="padding:0.4rem 0.8rem;background:none;border:1px solid #fca5a5;color:#ef4444;border-radius:6px;cursor:pointer;font-size:0.8rem;">✕</button>
+    </div>
+  `).join('');
+}
+
+function addGodparent() {
+  siteData.godparents.push({name:'', role:'Ninong'});
+  renderAdminGodparents();
+}
+
+function removeGodparent(i) {
+  siteData.godparents.splice(i,1);
+  renderAdminGodparents();
+}
+
+function saveGodparents() {
+  saveData();
+  renderGodparents();
+  showNotification('✓ Godparents saved');
+}
+
+// ======================== MEDIA UPLOAD ========================
+function uploadMedia(e, type) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    siteData.photos[type] = ev.target.result;
+    saveData();
+    syncPageFromData();
+    showNotification('✓ Photo uploaded!');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ======================== SAVE ========================
+function saveAllData() {
+  liveUpdate();
+  saveData();
+  showNotification('✓ All changes saved!');
+}
+
+// ======================== ADMIN RSVPs ========================
+function renderAdminRSVPs() {
+  const container = document.getElementById('adminRSVPList');
+  const total = document.getElementById('totalGuests');
+  if (!container) return;
+  
+  let totalCount = 0;
+  container.innerHTML = siteData.rsvps.map(r => {
+    totalCount += parseInt(r.guests)||0;
+    return `
+      <div style="padding:0.8rem;border-bottom:1px solid #eee;">
+        <p style="font-weight:600;font-size:0.9rem;">${r.name} <span style="color:var(--gold);font-size:0.8rem;">(${r.guests} guests)</span></p>
+        <p style="font-size:0.75rem;color:#999;">${r.date} · ${r.contact||'No contact'}</p>
+        ${r.msg ? `<p style="font-size:0.8rem;font-style:italic;color:#666;">"${r.msg}"</p>` : ''}
+      </div>
+    `;
+  }).join('') || '<p style="padding:1rem;color:#999;text-align:center;">No RSVPs yet</p>';
+  
+  if (total) total.textContent = `Total Guests: ${totalCount}`;
+}
+
+function clearRSVPs() {
+  if (confirm('Clear all RSVP responses?')) {
+    siteData.rsvps = [];
+    saveData();
+    renderAdminRSVPs();
+    renderRSVPs();
+    document.getElementById('rsvpList').style.display = 'none';
+    showNotification('RSVPs cleared');
+  }
+}
+
+// ======================== NOTIFICATION ========================
+function showNotification(msg) {
+  const el = document.getElementById('notification');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ======================== PARALLAX ========================
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg) heroBg.style.transform = `translateY(${scrollY * 0.3}px)`;
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent) heroContent.style.transform = `translateY(${scrollY * 0.15}px)`;
+});
+
+// Cursor sparkle
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.9) {
+    const s = document.createElement('div');
+    s.style.cssText = `
+      position:fixed;left:${e.clientX}px;top:${e.clientY}px;
+      width:6px;height:6px;border-radius:50%;
+      background:var(--gold-light);pointer-events:none;z-index:9999;
+      animation:sparkleAnim 0.6s ease-in-out forwards;
+      transform:translate(-50%,-50%);
+    `;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 700);
+  }
+});
+
+// Gallery show upload area
+document.getElementById('admin-toggle').addEventListener('click', () => {
+  document.getElementById('galleryUploadArea').style.display = 'block';
+});
+
+// Init
+syncPageFromData();
+
+</script>
+</body>
+</html>
